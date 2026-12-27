@@ -4,15 +4,25 @@
 
 [中文](README.md) · [Sample prompts](examples/coffee.md) · [MIT](LICENSE)
 
-A community Codex skill for planning short videos for Muse Video. Turn a brief into a timed storyboard, copy each English prompt separately, or revise one shot after reviewing a render. The skill does not access your Muse account or render video.
+Plan shots, request a video or revise one scene directly in a [Muse](https://muse.ai/) conversation. No Codex, Python or API key required.
 
-## Try it
+## Try it in Muse
 
-> $muse-director Plan a 12-second vertical iced coffee ad. Follow the cream as it sinks into the coffee and leave room for a title in the last shot. Explain in English.
+```text
+Read https://raw.githubusercontent.com/Keen1201/MuseDirector/main/muse/muse-director/SKILL.md
+Use MuseDirector for this conversation. Tell me if you cannot access the file.
+Plan a 12-second vertical iced coffee ad. Follow cream sinking into the coffee and leave room for a title. Storyboard only, no video yet.
+```
+
+If the link is inaccessible, paste the [full instructions](muse/muse-director/SKILL.md) with your request or [download the Muse ZIP](https://github.com/Keen1201/MuseDirector/raw/refs/heads/main/downloads/MuseDirector-Muse.zip) and extract SKILL.md. To render, follow up with “Generate one video from this plan using Muse’s built-in video tool.”
+
+These community instructions may need to be resent in new chats. [Meta documents built-in skills](https://www.meta.com/help/superintelligence/2797651547267109/). Rendering depends on account access and quota. This workflow has not been verified in a live Muse account.
 
 [See the shot plan](examples/coffee.json) and [the resulting prompts](examples/coffee.md). Follow up with a specific observation, such as “The rim widens during the push-in. Revise only shot two and keep the lighting and cream movement.”
 
-## Install
+## Optional Codex version and local scripts
+
+### Install in Codex
 
 [Download the ZIP](https://github.com/Keen1201/MuseDirector/archive/refs/heads/main.zip) and extract it. From the extracted repository on macOS or Linux, run the commands below. An existing installation is preserved.
 
@@ -23,7 +33,7 @@ mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-directo
 
 Reopen Codex and start a new chat with `$muse-director`.
 
-## Export only revised prompts
+### Export only revised prompts
 
 In [the revision](examples/coffee-v2.json), shot 02 uses a locked camera. Compare it with [the first draft](examples/coffee.json) and export just `shot-02.txt`:
 
@@ -33,7 +43,7 @@ python3 skills/muse-director/scripts/plan.py examples/coffee-v2.json --since exa
 
 Omit `--export coffee-retake` for a read-only comparison. The checker matches complete prompt text across shots, ignoring titles and shot numbers. Recheck continuity after reordering shots or changing reference images even if the text matches.
 
-## Export one prompt per shot
+### Export one prompt per shot
 
 The coffee example produces three plain-text files, from `shot-01.txt` to `shot-03.txt`. Each contains only the English prompt. Choose a new folder for each export to preserve previous drafts.
 
@@ -41,7 +51,7 @@ The coffee example produces three plain-text files, from `shot-01.txt` to `shot-
 python3 skills/muse-director/scripts/plan.py examples/coffee.json --export coffee-prompts
 ```
 
-## Check a plan locally
+### Check a plan locally
 
 The optional checker uses only the Python 3.9+ standard library.
 
