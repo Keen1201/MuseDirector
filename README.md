@@ -1,0 +1,53 @@
+# MuseDirector
+
+[English](README.en.md) · [查看完整提示词](examples/coffee.md) · [MIT](LICENSE)
+
+把一句中文创意拆成按秒安排的分镜，给每个镜头写一段可以单独复制到 Muse Video 的英文提示词。适合拍商品短片、规划图生视频运镜，或修改已生成的镜头。
+
+这是独立社区开发的 Codex Skill。它负责拍摄方案，不连接 Muse 账号，也不生成视频文件。
+
+## 试拍一杯冰咖啡
+
+> $muse-director 做一支 12 秒竖屏冰咖啡广告。重点拍奶油落进黑咖啡的过程，最后给标题留白。
+
+| 时间 | 画面 | 摄影 |
+| --- | --- | --- |
+| 0–4 秒 | 细流停止，冰块下方留下一道白色弧线 | 固定近景 |
+| 4–9 秒 | 从同一道弧线开始，奶油分成细丝沉到杯底 | 缓慢推进 |
+| 9–12 秒 | 切回整杯，一滴冷凝水滑落，最后一秒静止 | 正面固定，上方留白 |
+
+[查看分镜数据](examples/coffee.json) 或 [复制三个镜头的英文提示词](examples/coffee.md)。如果第二镜的杯子变形了，可以接着说：
+
+> $muse-director 第二镜推进时杯口变宽了。保留奶油的动作和光线，只改第二镜，告诉我如何检查效果。
+
+## 安装到 Codex
+
+下载仓库并解压，在仓库根目录打开终端。macOS 或 Linux 用户运行以下命令。若目标已存在，命令会保留已有版本。
+
+```sh
+dest="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-director "$dest/"
+```
+
+重新打开 Codex，在新对话中输入 `$muse-director` 和创意。也可以手动把整个 [muse-director](skills/muse-director) 文件夹复制到 Codex 的 skills 目录。
+
+## 本地检查
+
+可选脚本只使用 Python 3.9+ 标准库，无需 API 密钥。在仓库根目录运行：
+
+```sh
+python3 skills/muse-director/scripts/plan.py examples/coffee.json
+python3 -m unittest discover -s tests -v
+```
+
+脚本检查字段、比例、总时长和连续镜头的首尾文字。刻意切换场景时设置 `"join": "cut"`。文字相同无法保证成片一致，仍需查看生成结果。详见[数据格式](skills/muse-director/references/plan.md)。
+
+## 来源与许可
+
+本项目采用 MIT 许可。工作流参考了以下三个社区项目，重新编写了指令，并加入本地分镜检查器。各项目的授权文件随技能分发。
+
+| 上游项目 | 参考内容 | 许可 |
+| --- | --- | --- |
+| [masonmosen/muse-video-prompt-skill](https://github.com/masonmosen/muse-video-prompt-skill) | 分段提示词与复查 | [MIT](skills/muse-director/notices/masonmosen.txt) |
+| [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) | 从创意到分镜的规划 | [MIT](skills/muse-director/notices/LuoJiangYong.txt) |
+| [Jasper1277/muse-video-replica](https://github.com/Jasper1277/muse-video-replica) | 参考画面分析与定向修改 | [MIT](skills/muse-director/notices/Jasper1277.txt) |

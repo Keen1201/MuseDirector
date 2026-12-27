@@ -1,0 +1,25 @@
+# 分镜数据格式
+
+用 UTF-8 保存 JSON，运行 `python3 scripts/plan.py 文件路径`（从技能目录运行）。脚本只读文件，输出 Markdown，失败时返回非零退出码。
+
+```json
+{
+  "seconds": 4,
+  "ratio": "9:16",
+  "subject": "A red paper boat on a shallow pond.",
+  "shots": [{
+    "seconds": 4,
+    "title": "纸船离岸",
+    "start": "The boat touches the left bank.",
+    "action": "A ripple carries it toward the center.",
+    "camera": "Static overhead wide shot.",
+    "light": "Diffuse morning light.",
+    "sound": "A single water drop.",
+    "end": "The boat floats at frame center."
+  }]
+}
+```
+
+总时长和各镜时长均为正整数秒。比例用两个正整数加英文冒号。每镜可加 join 字段，默认 match，要求 start 与上一镜 end 逐字相等。明确跳切使用 cut。标题放中文，其他描述写完整英文句子。用户要求小数秒时保留原精度并手动核算。
+
+脚本只验证结构和文字相等。另行检查动作能否按时完成、起止画面是否符合运镜、参考图和提示词是否冲突。

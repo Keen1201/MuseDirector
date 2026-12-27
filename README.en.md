@@ -1,0 +1,37 @@
+# MuseDirector
+
+[中文](README.md) · [Sample prompts](examples/coffee.md) · [MIT](LICENSE)
+
+A community Codex skill for planning short videos for Muse Video. Turn a brief into a timed storyboard, copy each English prompt separately, or revise one shot after reviewing a render. The skill does not access your Muse account or render video.
+
+## Try it
+
+> $muse-director Plan a 12-second vertical iced coffee ad. Follow the cream as it sinks into the coffee and leave room for a title in the last shot. Explain in English.
+
+[See the shot plan](examples/coffee.json) and [the resulting prompts](examples/coffee.md). Follow up with a specific observation, such as “The rim widens during the push-in. Revise only shot two and keep the lighting and cream movement.”
+
+## Install
+
+From the extracted repository on macOS or Linux, run the commands below. An existing installation is preserved.
+
+```sh
+dest="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-director "$dest/"
+```
+
+Reopen Codex and start a new chat with `$muse-director`.
+
+## Check a plan locally
+
+The optional checker uses only the Python 3.9+ standard library.
+
+```sh
+python3 skills/muse-director/scripts/plan.py examples/coffee.json
+python3 -m unittest discover -s tests -v
+```
+
+It checks required fields, aspect ratio, total duration and exact text matches between adjacent end and start states. Use `"join": "cut"` for deliberate discontinuities. Review visual continuity separately.
+
+## Credits
+
+The workflow draws on three MIT-licensed community skills. See the [upstream projects and notices](README.md#来源与许可) for attribution. The checker and examples are included under the [MIT license](LICENSE).
