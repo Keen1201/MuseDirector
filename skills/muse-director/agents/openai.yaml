@@ -2,3 +2,5 @@ interface:
   display_name: "MuseDirector"
   short_description: "把中文创意写成 Muse 视频分镜和英文提示词，检查镜头衔接"
   default_prompt: "用 $muse-director 为一杯冰咖啡设计 12 秒竖屏广告。"
+  icon_small: "./assets/logo.png"
+  icon_large: "./assets/logo.png"

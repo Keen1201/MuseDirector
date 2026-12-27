@@ -4,3 +4,4 @@ __pycache__/
 .env
 .env.*
 /coffee-prompts/
+/coffee-retake/

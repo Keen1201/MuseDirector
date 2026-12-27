@@ -52,12 +52,26 @@ def render(plan):
     return "\n\n".join(f"{title}\n\n{prompt}" for title, prompt in build_shots(plan))
 
 
-def export(plan, directory):
-    shots = build_shots(plan)
+def revisions(plan, previous):
+    originals = {}
+    for number, (_, prompt) in enumerate(build_shots(previous), 1):
+        originals.setdefault(prompt, number)
+    return [(i, prompt, originals.get(prompt))
+            for i, (_, prompt) in enumerate(build_shots(plan), 1)]
+
+
+def export(plan, directory, previous=None):
+    if previous is None:
+        shots = [(i, text) for i, (_, text) in enumerate(build_shots(plan), 1)]
+    else:
+        shots = [(i, text) for i, text, old in revisions(plan, previous) if old is None]
+    if not shots:
+        return 0
     directory.mkdir(parents=True, exist_ok=False)
-    for index, (_, prompt) in enumerate(shots, 1):
+    for index, prompt in shots:
         with (directory / f"shot-{index:02d}.txt").open("x", encoding="utf-8") as file:
             file.write(prompt + "\n")
+    return len(shots)
 
 
 if __name__ == "__main__":
@@ -65,12 +79,21 @@ if __name__ == "__main__":
     parser.add_argument("plan", type=Path)
     parser.add_argument("--export", type=Path, metavar="DIR",
                         help="Write one plain-text prompt per shot to a new directory")
+    parser.add_argument("--since", type=Path, metavar="OLD_PLAN",
+                        help="Compare rendered prompts and export only new ones")
     args = parser.parse_args()
     try:
         data = json.loads(args.plan.read_text(encoding="utf-8"))
+        previous = None
+        if args.since:
+            previous = json.loads(args.since.read_text(encoding="utf-8"))
+            for index, _, old in revisions(data, previous):
+                status = "NEW" if old is None else f"same prompt as old shot {old:02d}"
+                print(f"Shot {index:02d}: {status}")
         if args.export:
-            export(data, args.export)
-        else:
+            count = export(data, args.export, previous)
+            print(f"Exported {count} prompt(s).")
+        elif not args.since:
             print(render(data))
     except (OSError, ValueError) as error:
         sys.exit(f"Error: {error}")

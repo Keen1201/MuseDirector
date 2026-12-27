@@ -1,3 +1,5 @@
+<p align="center"><img src="skills/muse-director/assets/logo.png" width="112" alt="MuseDirector"></p>
+
 # MuseDirector
 
 [中文](README.md) · [Sample prompts](examples/coffee.md) · [MIT](LICENSE)
@@ -12,7 +14,7 @@ A community Codex skill for planning short videos for Muse Video. Turn a brief i
 
 ## Install
 
-From the extracted repository on macOS or Linux, run the commands below. An existing installation is preserved.
+[Download the ZIP](https://github.com/Keen1201/MuseDirector/archive/refs/heads/main.zip) and extract it. From the extracted repository on macOS or Linux, run the commands below. An existing installation is preserved.
 
 ```sh
 dest="${CODEX_HOME:-$HOME/.codex}/skills"
@@ -20,6 +22,16 @@ mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-directo
 ```
 
 Reopen Codex and start a new chat with `$muse-director`.
+
+## Export only revised prompts
+
+In [the revision](examples/coffee-v2.json), shot 02 uses a locked camera. Compare it with [the first draft](examples/coffee.json) and export just `shot-02.txt`:
+
+```sh
+python3 skills/muse-director/scripts/plan.py examples/coffee-v2.json --since examples/coffee.json --export coffee-retake
+```
+
+Omit `--export coffee-retake` for a read-only comparison. The checker matches complete prompt text across shots, ignoring titles and shot numbers. Recheck continuity after reordering shots or changing reference images even if the text matches.
 
 ## Export one prompt per shot
 

@@ -1,0 +1,38 @@
+{
+  "seconds": 12,
+  "ratio": "9:16",
+  "subject": "One straight-sided clear tumbler of iced black coffee on blue slate, three square ice cubes, no lettering.",
+  "shots": [
+    {
+      "title": "第一滴奶油",
+      "seconds": 4,
+      "start": "The glass is centered. The coffee is still and dark.",
+      "action": "A thin stream of cream falls from above for two seconds, then stops. A white ribbon curls below the ice.",
+      "camera": "Locked close-up at rim height, the whole glass visible.",
+      "light": "Soft amber backlight from the left.",
+      "sound": "A quiet pour, then one soft clink.",
+      "end": "A white curl hangs under the left ice cube. The lower half is black."
+    },
+    {
+      "title": "云纹沉入杯底",
+      "seconds": 5,
+      "start": "A white curl hangs under the left ice cube. The lower half is black.",
+      "action": "The curl sinks slowly, branching into fine ivory threads until it touches the base.",
+      "camera": "Locked close-up at rim height. Keep the entire glass in frame.",
+      "light": "Soft amber backlight from the left.",
+      "sound": "Low cafe room tone.",
+      "end": "Ivory threads touch the base, with dark coffee visible between them."
+    },
+    {
+      "title": "留白定格",
+      "join": "cut",
+      "seconds": 3,
+      "start": "The marbled glass sits in the lower third against a plain blue wall.",
+      "action": "One bead of condensation rolls down the outside. Hold still for the final second.",
+      "camera": "Static frontal medium shot, upper half empty for a title added later.",
+      "light": "Soft amber backlight from the left.",
+      "sound": "Room tone fades to silence.",
+      "end": "The bead rests at the base. The space above the glass stays clear."
+    }
+  ]
+}

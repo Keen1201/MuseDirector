@@ -1,3 +1,4 @@
+from copy import deepcopy
 import json
 import sys
 import unittest
@@ -6,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/muse-director/scripts"))
-from plan import export, render
+from plan import export, render, revisions
 
 
 class PlanTests(unittest.TestCase):
@@ -70,3 +71,32 @@ class PlanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export(self.data, dest)
             self.assertFalse(dest.exists())
+
+    def test_only_camera_revision(self):
+        old = deepcopy(self.data)
+        self.data["shots"][1]["camera"] = "Locked shot."
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "new"
+            self.assertEqual(export(self.data, dest, old), 1)
+            self.assertEqual([f.name for f in dest.iterdir()], ["shot-02.txt"])
+            self.assertIn("Locked shot.", (dest / "shot-02.txt").read_text())
+
+    def test_title_change_has_no_render_cost(self):
+        old = deepcopy(self.data)
+        self.data["shots"][0]["title"] = "改名"
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "new"
+            self.assertEqual(export(self.data, dest, old), 0)
+            self.assertFalse(dest.exists())
+
+    def test_reordered_cut(self):
+        old = deepcopy(self.data)
+        shots = self.data["shots"]
+        shots.insert(0, shots.pop())
+        shots[1]["join"] = "cut"
+        self.assertEqual([old_id for _, _, old_id in revisions(self.data, old)], [3, 1, 2])
+
+    def test_subject_change_affects_every_shot(self):
+        old = deepcopy(self.data)
+        self.data["subject"] = "Iced tea."
+        self.assertTrue(all(i is None for _, _, i in revisions(self.data, old)))

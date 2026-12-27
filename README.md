@@ -1,3 +1,5 @@
+<p align="center"><img src="skills/muse-director/assets/logo.png" width="112" alt="MuseDirector"></p>
+
 # MuseDirector
 
 [English](README.en.md) · [查看完整提示词](examples/coffee.md) · [MIT](LICENSE)
@@ -22,7 +24,7 @@
 
 ## 安装到 Codex
 
-下载仓库并解压，在仓库根目录打开终端。macOS 或 Linux 用户运行以下命令。若目标已存在，命令会保留已有版本。
+[下载仓库 ZIP](https://github.com/Keen1201/MuseDirector/archive/refs/heads/main.zip) 并解压，在仓库根目录打开终端。macOS 或 Linux 用户运行以下命令。若目标已存在，命令会保留已有版本。
 
 ```sh
 dest="${CODEX_HOME:-$HOME/.codex}/skills"
@@ -30,6 +32,22 @@ mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-directo
 ```
 
 重新打开 Codex，在新对话中输入 `$muse-director` 和创意。也可以手动把整个 [muse-director](skills/muse-director) 文件夹复制到 Codex 的 skills 目录。
+
+## 只导出改过的镜头
+
+把第二镜从推进改成固定机位，其他镜头保持原样。对比[初稿](examples/coffee.json)和[修改稿](examples/coffee-v2.json)：
+
+```sh
+python3 skills/muse-director/scripts/plan.py examples/coffee-v2.json --since examples/coffee.json --export coffee-retake
+```
+
+| 新版镜头 | 对比结果 | 导出文件 |
+| --- | --- | --- |
+| 01 | 提示词与原镜头 01 相同 | — |
+| 02 | 摄影机改为固定机位 | `shot-02.txt` |
+| 03 | 提示词与原镜头 03 相同 | — |
+
+去掉 `--export coffee-retake` 只看对比。脚本对照两版最终提示词全文，忽略标题和镜头编号。即使文字没变，调换顺序或修改参考图后也要复查接缝。
 
 ## 逐镜导出提示词
 
