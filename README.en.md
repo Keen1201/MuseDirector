@@ -21,6 +21,14 @@ mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-directo
 
 Reopen Codex and start a new chat with `$muse-director`.
 
+## Export one prompt per shot
+
+The coffee example produces three plain-text files, from `shot-01.txt` to `shot-03.txt`. Each contains only the English prompt. Choose a new folder for each export to preserve previous drafts.
+
+```sh
+python3 skills/muse-director/scripts/plan.py examples/coffee.json --export coffee-prompts
+```
+
 ## Check a plan locally
 
 The optional checker uses only the Python 3.9+ standard library.

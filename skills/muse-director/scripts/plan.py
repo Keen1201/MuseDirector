@@ -1,4 +1,5 @@
 """Validate a shot plan and print standalone video prompts."""
+import argparse
 import json
 import re
 import sys
@@ -17,7 +18,7 @@ def fields(obj, keys, label):
         require(isinstance(value, str) and value.strip(), f"{label}: missing {key}")
 
 
-def render(plan):
+def build_shots(plan):
     fields(plan, "ratio subject", "plan")
     require(re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", plan["ratio"]), "invalid ratio")
     total = plan.get("seconds")
@@ -34,23 +35,42 @@ def render(plan):
         require(join in ("match", "cut"), f"{label}: invalid join")
         if previous is not None and join == "match":
             require(previous == shot["start"], f"{label}: start differs from previous end")
-        output.append(
-            f"## {index} · {elapsed}–{elapsed + duration}s · {shot['title']}\n\n"
+        output.append((
+            f"## {index} · {elapsed}–{elapsed + duration}s · {shot['title']}",
             f"{duration}s, {plan['ratio']}. {plan['subject']}\n"
             f"Opening frame: {shot['start']}\nAction: {shot['action']}\n"
             f"Camera: {shot['camera']}\nLighting: {shot['light']}\n"
             f"Sound: {shot['sound']}\nFinal frame: {shot['end']}"
-        )
+        ))
         elapsed += duration
         previous = shot["end"]
     require(elapsed == total, f"shots add up to {elapsed}s, expected {total}s")
-    return "\n\n".join(output)
+    return output
+
+
+def render(plan):
+    return "\n\n".join(f"{title}\n\n{prompt}" for title, prompt in build_shots(plan))
+
+
+def export(plan, directory):
+    shots = build_shots(plan)
+    directory.mkdir(parents=True, exist_ok=False)
+    for index, (_, prompt) in enumerate(shots, 1):
+        with (directory / f"shot-{index:02d}.txt").open("x", encoding="utf-8") as file:
+            file.write(prompt + "\n")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python3 plan.py PLAN.json")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("--export", type=Path, metavar="DIR",
+                        help="Write one plain-text prompt per shot to a new directory")
+    args = parser.parse_args()
     try:
-        print(render(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))))
+        data = json.loads(args.plan.read_text(encoding="utf-8"))
+        if args.export:
+            export(data, args.export)
+        else:
+            print(render(data))
     except (OSError, ValueError) as error:
-        sys.exit(f"Invalid plan: {error}")
+        sys.exit(f"Error: {error}")

@@ -31,6 +31,14 @@ mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-directo
 
 重新打开 Codex，在新对话中输入 `$muse-director` 和创意。也可以手动把整个 [muse-director](skills/muse-director) 文件夹复制到 Codex 的 skills 目录。
 
+## 逐镜导出提示词
+
+运行下面的命令，得到 `shot-01.txt`、`shot-02.txt` 和 `shot-03.txt`。每个文件只包含一镜的英文提示词，可直接复制。再次导出时请换一个新目录，已有目录会保留。
+
+```sh
+python3 skills/muse-director/scripts/plan.py examples/coffee.json --export coffee-prompts
+```
+
 ## 本地检查
 
 可选脚本只使用 Python 3.9+ 标准库，无需 API 密钥。在仓库根目录运行：

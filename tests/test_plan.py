@@ -1,11 +1,12 @@
 import json
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/muse-director/scripts"))
-from plan import render
+from plan import export, render
 
 
 class PlanTests(unittest.TestCase):
@@ -43,3 +44,29 @@ class PlanTests(unittest.TestCase):
         self.data["ratio"] = "9:0"
         with self.assertRaisesRegex(ValueError, "invalid ratio"):
             render(self.data)
+
+    def test_export_plain_prompts(self):
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "prompts"
+            export(self.data, dest)
+            files = sorted(dest.iterdir())
+            self.assertEqual([f.name for f in files], ["shot-01.txt", "shot-02.txt", "shot-03.txt"])
+            for file, shot in zip(files, self.data["shots"]):
+                prompt = file.read_text()
+                self.assertIn(shot["action"], prompt)
+                self.assertIn(self.data["subject"], prompt)
+                self.assertNotIn(shot["title"], prompt)
+
+    def test_export_preserves_existing_directory(self):
+        with TemporaryDirectory() as tmp:
+            with self.assertRaises(FileExistsError):
+                export(self.data, Path(tmp))
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_invalid_export_creates_no_files(self):
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "prompts"
+            self.data["seconds"] = 6
+            with self.assertRaises(ValueError):
+                export(self.data, dest)
+            self.assertFalse(dest.exists())
