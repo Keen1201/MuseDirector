@@ -1,0 +1,28 @@
+{
+  "ratio": "1:1",
+  "subject": "A single drop of indigo ink in a shallow white porcelain dish of clear water.",
+  "seconds": 7,
+  "shots": [
+    {
+      "title": "蓝色绽开",
+      "seconds": 4,
+      "start": "A round blue bead hangs just above still water.",
+      "action": "The drop falls and blooms in a branching radial pattern.",
+      "camera": "Locked overhead macro.",
+      "light": "Soft light from the left.",
+      "sound": "One close water plip.",
+      "end": "The bloom spans half the dish."
+    },
+    {
+      "title": "瓷面倒影",
+      "seconds": 3,
+      "start": "Indigo tendrils are visible just below the rim.",
+      "action": "One ripple crosses a reflected window until the reflection straightens.",
+      "camera": "Cut to a low angle level with the rim.",
+      "light": "A soft rectangular window reflection.",
+      "sound": "Quiet room tone.",
+      "end": "A straight reflection crosses the blue surface.",
+      "join": "cut"
+    }
+  ]
+}

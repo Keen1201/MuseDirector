@@ -1,10 +1,18 @@
-<p align="center"><img src="skills/muse-director/assets/logo.png" width="112" alt="MuseDirector"></p>
+![MuseDirector](media/banner.svg)
 
 # MuseDirector
 
 [English](README.en.md) · [查看完整提示词](examples/coffee.md) · [MIT](LICENSE)
 
 在 [Muse](https://muse.ai/) 对话里做分镜、生成短片或修改单个镜头。Muse 版只有一份独立指令，无需 Codex、Python 或 API 密钥。
+
+## Muse 实测 · 日食
+
+[![Muse 日食实测预览](media/muse-eclipse.gif)](https://github.com/Keen1201/MuseDirector/releases/download/v1.0.0/muse-eclipse.mp4)
+
+[原始无声 MP4](media/muse-eclipse.mp4) · [分镜方案](examples/eclipse.md) · 8 秒 · 1280 × 720 · 24 帧/秒
+
+Muse 读取指令后生成了一条短片。目标是第 4 秒全食，实测第 4 秒仍有钻石光，接近第 5 秒才出现完整日冕。需要精确卡点时，请以成片为准。
 
 ## 在 Muse 里直接用
 
@@ -22,7 +30,7 @@
 
 > 按刚才的方案直接生成一条视频，使用 Muse 内置视频功能。如果当前无法生成，请告诉我原因。
 
-这是社区制作的对话指令。[Meta 官方技能说明](https://www.meta.com/help/superintelligence/2797651547267109/)描述的是内置能力。新对话可能需要重新发送指令。能否实际出片取决于当前账号提供的视频功能和额度。尚未在真实 Muse 账号上验证。
+这是社区制作的对话指令。[Meta 官方技能说明](https://www.meta.com/help/superintelligence/2797651547267109/)描述的是内置能力。新对话可能需要重新发送指令。能否实际出片取决于当前账号提供的视频功能和额度。
 
 ## 试拍一杯冰咖啡
 
@@ -38,17 +46,26 @@
 
 > MuseDirector，第二镜推进时杯口变宽了。保留奶油的动作和光线，只改第二镜，告诉我如何检查效果。
 
+## 原创分镜库
+
+| 场景 | 时长与画幅 | 看点 |
+| --- | --- | --- |
+| [日食](examples/eclipse.md) | 8 秒 · 16:9 | 固定机位，一镜到底 |
+| [雾中渡轮](examples/ferry.md) | 10 秒 · 16:9 | 雾中跟拍，跨镜保持航向 |
+| [水墨](examples/ink.md) | 7 秒 · 1:1 | 从俯拍切至瓷碟边缘 |
+| [雨夜灯笼](examples/lantern.md) | 6 秒 · 9:16 | 保持主体静止，只动水中倒影 |
+| [冰咖啡](examples/coffee.md) | 12 秒 · 9:16 | 只修改第二镜的机位 |
+
 ## 可选的 Codex 版本与本地脚本
 
 以下内容仅供 Codex 和本地脚本用户使用。Muse 对话版无需执行这些步骤。
 
 ### 安装到 Codex
 
-[下载仓库 ZIP](https://github.com/Keen1201/MuseDirector/archive/refs/heads/main.zip) 并解压，在仓库根目录打开终端。macOS 或 Linux 用户运行以下命令。若目标已存在，命令会保留已有版本。
+在 macOS 或 Linux 上可先[查看安装脚本](tools/install.sh)，再用一条命令安装。已有版本会保留。
 
 ```sh
-dest="${CODEX_HOME:-$HOME/.codex}/skills"
-mkdir -p "$dest" && test ! -e "$dest/muse-director" && cp -R skills/muse-director "$dest/"
+curl -fsSL https://raw.githubusercontent.com/Keen1201/MuseDirector/v1.0.0/tools/install.sh | sh
 ```
 
 重新打开 Codex，在新对话中输入 `$muse-director` 和创意。也可以手动把整个 [muse-director](skills/muse-director) 文件夹复制到 Codex 的 skills 目录。
@@ -87,6 +104,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 脚本检查字段、比例、总时长和连续镜头的首尾文字。刻意切换场景时设置 `"join": "cut"`。文字相同无法保证成片一致，仍需查看生成结果。详见[数据格式](skills/muse-director/references/plan.md)。
+
+在新克隆的仓库里，可开启推送前自动测试，执行 `git config --local core.hooksPath .githooks`。
 
 ## 来源与许可
 

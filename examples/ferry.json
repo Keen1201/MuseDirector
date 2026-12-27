@@ -1,0 +1,27 @@
+{
+  "ratio": "16:9",
+  "subject": "One mustard-yellow ferry with a white cabin crossing a foggy harbor from left to right.",
+  "seconds": 10,
+  "shots": [
+    {
+      "title": "雾里出现的灯",
+      "seconds": 5,
+      "start": "A single warm light glows through fog at frame left.",
+      "action": "A ferry emerges, pushing a small bow wave.",
+      "camera": "Stationary wide shot from a low pier.",
+      "light": "Diffuse blue dawn.",
+      "sound": "Low engine hum.",
+      "end": "The bow reaches the center under a distant bridge."
+    },
+    {
+      "title": "穿过桥影",
+      "seconds": 5,
+      "start": "The bow reaches the center under a distant bridge.",
+      "action": "The ferry passes under the bridge into a narrow band of sunlight.",
+      "camera": "Pan right at the speed of the bow.",
+      "light": "Side light grazes the wet hull.",
+      "sound": "A short horn echoes.",
+      "end": "Sunlight traces the cabin roof."
+    }
+  ]
+}

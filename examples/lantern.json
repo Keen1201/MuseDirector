@@ -1,0 +1,17 @@
+{
+  "ratio": "9:16",
+  "subject": "A small amber paper lantern with a black handle on a wet stone step. Keep its shape and position fixed.",
+  "seconds": 6,
+  "shots": [
+    {
+      "title": "雨夜灯影",
+      "seconds": 6,
+      "start": "A lantern glows beside a dark puddle.",
+      "action": "A raindrop hits the puddle and rings spread through the reflection. The lantern stays still.",
+      "camera": "Vertical locked close shot, lantern above, reflection below.",
+      "light": "Warm paper glow against cool dusk.",
+      "sound": "Light rain.",
+      "end": "The last ring fades at the frame edge."
+    }
+  ]
+}
